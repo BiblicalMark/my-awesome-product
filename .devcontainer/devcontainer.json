@@ -1,0 +1,15 @@
+{
+  "name": "first-project",
+  "image": "mcr.microsoft.com/vscode/devcontainers/javascript-node:0-20",
+  "postCreateCommand": "npm install",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-typescript-next",
+        "github.vscode-pull-request-github"
+      ]
+    }
+  },
+  "forwardPorts": [3000],
+  "remoteUser": "vscode"
+}

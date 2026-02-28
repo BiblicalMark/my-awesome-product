@@ -1,86 +1,56 @@
-# Project Starter — MVP scaffold
+# First Project
 
-This repo contains a minimal scaffold to get you started building the MVP and to prepare your machine for development.
+This repository now contains a **Next.js 13+ (app directory) TypeScript** application. It serves as the combined frontend and backend for the MVP.
 
-Next steps (Windows):
+## Setup (Windows / devcontainer)
 
-1. Open PowerShell as Administrator and run:
+1. Ensure Node, npm, Git and `gh` are installed and available in your shell (restart terminal if needed).
+2. In the project root run:
 
 ```powershell
-.\setup.ps1
+npm install           # install dependencies
 ```
 
-2. Initialize git, commit, and create a GitHub repo (example):
+3. Start the development server:
 
 ```powershell
-git init
+npm run dev           # open http://localhost:3000 in your browser
+```
+
+You can begin editing by modifying `app/page.tsx`; changes auto-refresh.
+
+### Devcontainer/Codespace (optional but recommended)
+
+Open this repo in a GitHub Codespace or in VS Code using the Remote‑Containers extension. The supplied `.devcontainer/devcontainer.json` will
+provision Node, install dependencies, and forward port 3000. Inside a codespace the Copilot Chat UI will
+show **Run** buttons next to shell snippets.
+
+## GitHub & Deployment
+
+If you haven’t pushed the code yet, run:
+
+```powershell
+# set your git identity once
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+
+# commit and push
 git add .
-git commit -m "chore: initial scaffold"
-gh auth login
+git commit -m "chore: initial Next.js scaffold"
+
+# authentication and remote creation
+gh auth login       # follow prompts
 gh repo create my-awesome-product --public --source=. --remote=origin -y
+
+# push to GitHub
 git push -u origin main
 ```
 
-3. Open the project in VS Code and enable Copilot/GitHub extensions.
+Once on GitHub you can connect this repo to Vercel, Netlify, or any provider of your choice.
 
-Run the simple prototype locally:
-
-```powershell
-npx http-server prototype -p 3000
-# then open http://localhost:3000
-```
-
-If you want, I can scaffold a full React + Node prototype next and set up CI, tests, and billing wiring.
-
-Files added:
-- `setup.ps1` — Windows setup script for developer tooling
-- `.gitignore` — common ignores
-- `prototype/` — tiny interactive static demo
-
-If you want me to attempt any git/gh commands from here, give me permission to run them or provide a GitHub Personal Access Token.
+Additionally, see `.github/workflows/ci.yml` for a simple CI build.
 
 ---
-Be mindful: I cannot install system software on your machine without you running the installer script; I created `setup.ps1` to automate it for you.
-# Project Starter — MVP scaffold
 
-This repo contains a minimal scaffold to get you started building the MVP and to prepare your machine for development.
+Ask me to add authentication, billing, or engagement features next!
 
-Next steps (Windows):
-
-1. Open PowerShell as Administrator and run:
-
-```powershell
-.\setup.ps1
-```
-
-2. Initialize git, commit, and create a GitHub repo (example):
-
-```powershell
-git init
-git add .
-git commit -m "chore: initial scaffold"
-gh auth login
-gh repo create my-awesome-product --public --source=. --remote=origin -y
-git push -u origin main
-```
-
-3. Open the project in VS Code and enable Copilot/GitHub extensions.
-
-Run the simple prototype locally:
-
-```powershell
-npx http-server prototype -p 3000
-# then open http://localhost:3000
-```
-
-If you want, I can scaffold a full React + Node prototype next and set up CI, tests, and billing wiring.
-
-Files added:
-- `setup.ps1` — Windows setup script for developer tooling
-- `.gitignore` — common ignores
-- `prototype/` — tiny interactive static demo
-
-If you want me to attempt any git/gh commands from here, give me permission to run them or provide a GitHub Personal Access Token.
-
----
-Be mindful: I cannot install system software on your machine without you running the installer script; I created `setup.ps1` to automate it for you.
