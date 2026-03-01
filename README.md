@@ -30,7 +30,29 @@ for integration with a 3rd-party provider.
 
 Modify `.env` to include `STRIPE_SECRET_KEY` and `NEXT_PUBLIC_STRIPE_PRICE_ID`.
 Use the `/subscribe` page to start a checkout session. A webhook handler
-should be added later to sync subscription status.
+(`/api/stripe/webhook`) is implemented to synchronize subscription events into the database.
+Set `STRIPE_WEBHOOK_SECRET` with the signing secret from your Stripe dashboard.
+
+## User Dashboard & Activity
+
+- `/dashboard` displays current points, streak and subscription status.
+- `/activity` is a placeholder for the core engagement mechanic; clicking the button
+  awards a point and updates the streak.
+- API routes `/api/user` and `/api/activity` back these pages.
+
+## Beta Deployment
+
+Push to GitHub and connect the repo to Vercel (one-click import). The `ci.yml`
+workflow will build the Next.js app on every push. Configure environment variables
+in Vercel's dashboard matching `.env` values.
+
+For a quick local test, run:
+
+```bash
+npm run dev
+```
+
+with `.env` properly configured.
 ```
 
 3. Start the development server:
